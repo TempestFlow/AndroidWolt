@@ -17,6 +17,12 @@
         android:theme="@style/Theme.Prif233"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
+        
+        <!-- Driver Orders Activity (NEW) -->
+        <activity
+            android:name=".activitiesWolt.DriverOrdersActivity"
+            android:exported="false" />
+            
         <activity
             android:name=".activitiesWolt.ChatSystem"
             android:exported="false" />

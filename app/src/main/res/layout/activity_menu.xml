@@ -7,15 +7,31 @@
     android:layout_height="match_parent"
     tools:context=".activitiesWolt.MenuActivity">
 
+    <!-- Peak Hour Info Banner -->
+    <TextView
+        android:id="@+id/peakHourInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Regular pricing"
+        android:textAlignment="center"
+        android:padding="8dp"
+        android:background="@android:color/holo_orange_light"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Menu Items List -->
     <ListView
         android:id="@+id/menuItems"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/peakHourInfo"
         app:layout_constraintBottom_toTopOf="@+id/orderSummaryCard"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Order Summary Card -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/orderSummaryCard"
         android:layout_width="0dp"
@@ -59,10 +75,36 @@
                 android:textColor="@android:color/darker_gray"
                 android:layout_marginTop="4dp" />
 
+            <!-- Loyalty Points Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="12dp">
+
+                <CheckBox
+                    android:id="@+id/useLoyaltyPoints"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Use loyalty points" />
+
+                <TextView
+                    android:id="@+id/loyaltyPointsInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="(0 points available)"
+                    android:textSize="12sp"
+                    android:textColor="@android:color/darker_gray"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
         </LinearLayout>
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Place Order Button -->
     <Button
         android:id="@+id/btnPlaceOrder"
         android:layout_width="0dp"
